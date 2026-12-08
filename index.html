@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>OnSteeze</title>
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>OnSteeze</title><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Russo+One&display=swap" rel="stylesheet">
 <meta name="claude:search" content="OnSteeze is a 2D side-on stunt riding game set on a British terraced street. Pick an e-bike, mountain bike or electric scooter from Trek, Dualtron, Santa Cruz and more, hit ramps, wheelie, flip and loop out. Working suspension, LED speedometer and rider customisation.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#14161a">
 <style>
@@ -19,14 +19,30 @@ button.on{background:var(--hi);color:#111;border-color:var(--hi)}button:focus-vi
 #tc{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:none;justify-content:space-between;align-items:flex-end;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));box-sizing:border-box;pointer-events:none}
 #tc div{display:flex;gap:10px;align-items:flex-end}#tc .l{display:grid;grid-template-columns:auto auto}#tc button{--b:clamp(50px,min(17vh,18vw),84px);width:var(--b);height:var(--b);padding:0;font-size:clamp(11px,min(3.2vh,3vw),15px);line-height:1.05;border-radius:50%;background:rgba(20,22,26,.72);pointer-events:auto;touch-action:none;font-weight:700}#tc button.big{--b:clamp(58px,min(21vh,22vw),96px)}#tc button.act{background:var(--hi);color:#111}
 @media(pointer:coarse){#tc{display:flex}}
+#intro{position:fixed;inset:0;z-index:99;background:radial-gradient(#0b1020,#000 70%);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .8s}#intro.out{opacity:0;pointer-events:none}
+#intro .z,#intro .l{position:absolute;text-align:center;opacity:0}
+#intro .z{font:italic 700 clamp(24px,7.5vw,68px) "Russo One",Impact,sans-serif;color:#fff;letter-spacing:.1em;text-shadow:0 0 14px #4da3ff,0 0 40px #1b6fff}
+#intro .z i{display:block;height:3px;margin:.35em auto 0;width:0;background:linear-gradient(90deg,transparent,#6db7ff,transparent)}
+#intro .z small{display:block;font-size:.34em;letter-spacing:.7em;color:#8fb8ff;margin-top:.6em}
+#intro .z.on{animation:zi 3s forwards}#intro .z.on i{animation:sw 1.6s .5s forwards}
+@keyframes zi{0%{opacity:0;transform:scale(.6);filter:blur(14px)}22%{opacity:1;transform:none;filter:none}80%{opacity:1}100%{opacity:0;transform:scale(1.12)}}
+@keyframes sw{to{width:110%}}
+#intro .bg{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 52%,rgba(255,110,0,.5),transparent 62%)}#intro .bg.on{animation:bg 4s forwards}@keyframes bg{to{opacity:1}}
+#intro .lw{position:relative;overflow:hidden;transform:skew(-9deg);padding:.1em .25em}
+#intro .lw span{display:block;font:400 clamp(46px,15vw,150px) Bungee,Impact,sans-serif;line-height:1.1;background:linear-gradient(180deg,#fffbd0 0%,#ffd23a 38%,#ff7a00 58%,#ff3d00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #7a1d00) drop-shadow(0 9px 0 #3b0d00) drop-shadow(0 0 26px rgba(255,120,0,.65))}
+#intro .gl{position:absolute;top:0;bottom:0;left:-30%;width:14%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);mix-blend-mode:overlay}#intro .l.on .gl{animation:gl 1s 1.2s}@keyframes gl{to{left:130%}}
+#intro .l em{display:block;margin-top:.5em;font:700 clamp(12px,3vw,22px) system-ui;letter-spacing:.6em;color:#ffd9a0;font-style:normal}
+#intro .l.on{animation:li 4s forwards}@keyframes li{0%{opacity:0;transform:scale(3.2)}10%{opacity:1;transform:scale(.94)}16%{transform:scale(1.05)}22%,100%{opacity:1;transform:none}}
+#intro .sk{position:absolute;height:3px;left:-40%;width:40%;background:linear-gradient(90deg,transparent,#ffb347);opacity:0}#intro .l.on~.sk{animation:sk .7s var(--d) forwards}@keyframes sk{from{left:-40%;opacity:1}to{left:120%;opacity:0}}
 @media(max-width:700px) and (orientation:portrait){#ui{width:100%;bottom:auto;max-height:52vh;border-right:0;border-bottom:2px solid var(--hi);padding:12px max(12px,env(safe-area-inset-left,0px));padding-top:calc(12px + env(safe-area-inset-top,0px))}h1{font-size:30px}}@media(orientation:landscape) and (max-height:520px){#ui{width:min(330px,46vw);padding:8px 12px 8px max(12px,env(safe-area-inset-left,0px))}h1{font-size:26px}h3{margin:8px 0 4px;font-size:15px}button{padding:5px 8px;font-size:15px}.card small,p{font-size:12px}#go{font-size:22px;padding:8px}}@media(pointer:coarse){.sw{width:38px;height:38px}button{min-height:40px}}
 </style></head><body>
 <canvas id="c"></canvas>
+<div id="intro"><div class="bg"></div><div class="z">zearyd productions<i></i><small>presents</small></div><div class="l"><div class="lw"><span>OnSteeze</span><i class="gl"></i></div><em>STREET STUNTS</em></div><b class="sk" style="top:34%;--d:.1s"></b><b class="sk" style="top:50%;--d:.2s"></b><b class="sk" style="top:66%;--d:.3s"></b><p style="position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:13px;color:#667">tap to skip</p></div>
 <div id="ui"><h1>On<b>Steeze</b></h1><p>Stunt riding on the high street. Stats are game-tuned, not official.</p>
 <div class="tabs"><button class="on" data-t="g">Garage</button><button data-t="r">Rider</button></div>
 <div id="tg"></div><div id="tr" hidden></div>
 <button id="go" class="on">RIDE</button>
-<p style="margin-top:10px">Right/D gas, Left/A brake, Up/W lean back, Down/S lean forward, Space hands off, R restart, Esc garage. Wheelies are off until you hold Shift/Q (or tap E to latch). On a phone, hold the Wheelie button, or tap it once to latch. Lean too far and you loop out.</p></div>
+<p style="margin-top:10px">Right/D gas, Left/A brake, Up/W lean back, Down/S lean forward, Space hands off, R restart, Esc garage. Hold Shift/Q (the Wheelie button on a phone) and give it gas to wheelie. Let go and the bike levels out. Lean too far and you loop out.</p></div>
 <button id="gb">Garage</button>
 <div id="tc"><div class="l"><button data-k="wh">WHEELIE</button><button data-k="hands">HANDS</button><button data-k="back">LEAN BACK</button><button data-k="fwd">LEAN FWD</button></div><div><button data-k="brake" class="big">BRAKE</button><button data-k="gas" class="big">GAS</button></div></div>
 <script>
@@ -44,7 +60,7 @@ const VS=[['Carrera','Vengeance E','ebike','#d62828','#1b1b1b',.12,0,420,7,1.15,
 ['Marin','Rift Zone','bike','#0f766e','#fcd34d',.13,.12,250,11,1.17,.34],['Marin','Alpine Trail E','ebike','#7c3aed','#e5e7eb',.15,.15,500,7,1.2,.35],
 ['Sur-Ron','Light Bee X','ebike','#6b7280','#f59e0b',.20,.21,1000,18,1.2,.31],['Sur-Ron','Storm Bee','ebike','#18181b','#ef4444',.22,.23,1300,24,1.25,.32]]
 .map(a=>{const o={b:a[0],m:a[1],t:a[2],c:a[3],c2:a[4],tf:a[5],tr:a[6],pw:a[7],vm:a[8],wb:a[9],R:a[10]};o.mass=({bike:95,ebike:105,scooter:118})[o.t]+(o.b=='Sur-Ron'?30:o.b=='Dualtron'?14:0);
-o.w=[0,1].map(i=>{const T=Math.max(i?o.tf:o.tr,.02),L0=.12+T,k=.5*o.mass*9.8/(.3*T);return{T,L0,k,cd:.8*Math.sqrt(k*o.mass/2),ya:-(.95-o.R-(L0-.3*T))}});return o});
+o.w=[0,1].map(i=>{const T=Math.max(i?o.tf:o.tr,.02),L0=.12+T,k=.5*o.mass*9.8/(.3*T);return{T,L0,k,cd:1.7*Math.sqrt(k*o.mass/2),ya:-(.95-o.R-(L0-.3*T))}});return o});
 let veh=VS[2],Rd={skin:'#e0ac82',top:'#3b82f6',bottom:'#334155',shoe:'#ffffff',hat:1,shades:0,chain:0,bag:0,sock:0,hood:0},lim=false;
 // terrain
 const FW=[3.6,2.8,8,10,4.5,10.2];
@@ -59,7 +75,7 @@ let Fx=0,Fy=0,T=0;const wo=K.wh||WL,th=ride&&K.gas?1:0,br=ride&&K.brake?1:0,ln=r
 P.ct=[0,0];
 for(let i=0;i<2;i++){const w=o.w[i],lx=(i?1:-1)*o.wb/2,rx=lx*ca-w.ya*sa,ry=lx*sa+w.ya*ca,ax=P.x+rx,ay=P.y+ry,gy=G(ax),c=w.L0+o.R-(ay-gy);
 if(c<=0){P.d[i]=w.L0;continue}
-P.ct[i]=1;const cc=Math.min(c,w.T),vy=P.vy+P.w*rx;let F=w.k*cc+(c>w.T?w.k*12*(c-w.T):0)-w.cd*vy;F=Math.max(0,F);P.d[i]=w.L0-cc;
+P.ct[i]=1;const cc=Math.min(c,w.T),vy=P.vy+P.w*rx;let F=w.k*cc+(c>w.T?w.k*5*(c-w.T)-w.cd*2*Math.min(0,vy):0)-w.cd*(vy>0?1.5:1)*vy;F=Math.min(Math.max(0,F),m*60);P.d[i]=w.L0-cc;
 const s=Math.max(-3,Math.min(3,(G(ax+.06)-G(ax-.06))/.12)),fx=-s*F;Fx+=fx;Fy+=F;T+=rx*F-ry*fx;
 const gx=ax-P.x,gr=gy-P.y,tl=Math.hypot(1,s),tx=1/tl,ty=s/tl;let Ft=0;
 if(i==0)Ft+=th*pw*Math.max(0,1-Math.max(0,P.vx)/vmx);
@@ -67,7 +83,7 @@ if(P.vx>.1)Ft-=br*(i?450:350)*Math.min(1,P.vx);
 Fx+=Ft*tx;Fy+=Ft*ty;if(wo||Ft<0)T+=gx*Ft*ty-gr*Ft*tx}
 const air=!P.ct[0]&&!P.ct[1];
 Fx-=P.vx*(5+.45*Math.abs(P.vx));T+=(air||wo||ln<0?ln:0)*(air?650:340)-(air?1.5*P.w:0);if(!wo&&P.ct[0]&&!P.ct[1]&&P.a>.12&&Math.abs(G(P.x-o.wb/2+.06)-G(P.x-o.wb/2-.06))<.003)T-=900*(P.a-.12);
-P.vx+=Fx/m*dt;P.vy+=(Fy/m-9.8)*dt;P.w+=T/I*dt;P.x+=P.vx*dt;P.y+=P.vy*dt;P.a+=P.w*dt;P.rot-=P.vx*dt/o.R;P.pa-=(Math.abs(P.vx)*1.1+th*2)*dt;
+if(!air){P.vy*=1-2.5*dt;P.w*=1-1.2*dt}P.vx+=Fx/m*dt;P.vy+=(Fy/m-9.8)*dt;P.w+=T/I*dt;P.x+=P.vx*dt;P.y+=P.vy*dt;P.a+=P.w*dt;P.rot-=P.vx*dt/o.R;P.pa-=(Math.abs(P.vx)*1.1+th*2)*dt;
 if(el&&th)bat=Math.max(0,bat-dt*.35*pw/500);if(ride&&PA.length<70&&P.ct[0]&&Math.abs(P.vx)>3&&Math.random()<dt*(br?60:14)){const q=P.x-o.wb/2;PA.push({x:q,y:G(q)+.05,vx:-P.vx*.12+Math.random()-.5,vy:.7+Math.random(),l:.6})}
 if(ride){t0+=dt;const t=TR;
 if(air){t.air+=dt;t.rot+=P.w*dt;if(K.hands)t.nh+=dt;if(Math.abs(t.rot)>6){const s=Math.sign(t.rot);t.rot-=s*6.283;t.pts+=500;pop(s>0?'BACKFLIP +500':'FRONTFLIP +500')}}
@@ -190,11 +206,11 @@ ctx.shadowBlur=0;ctx.textAlign='left'}
 // loop
 let last=0,acc=0;function loop(t){requestAnimationFrame(loop);if(innerWidth&&(W!==Math.round(innerWidth)||H!==Math.round(innerHeight)))rs();const dt=Math.min(.05,(t-last)/1000||0);last=t;acc+=dt;TR.pt-=dt;let n=0;while(acc>=1/240&&n++<24){sim(1/240);acc-=1/240}if(n>=24)acc=0;try{render(dt)}catch(e){}}
 // input
-const km={ArrowRight:'gas',d:'gas',ArrowLeft:'brake',a:'brake',ArrowUp:'back',w:'back',ArrowDown:'fwd',s:'fwd',' ':'hands',x:'hands',Shift:'wh',q:'wh',e:'wl'};
+const km={ArrowRight:'gas',d:'gas',ArrowLeft:'brake',a:'brake',ArrowUp:'back',w:'back',ArrowDown:'fwd',s:'fwd',' ':'hands',x:'hands',Shift:'wh',q:'wh'};
 addEventListener('keydown',e=>{const k=km[e.key.length>1?e.key:e.key.toLowerCase()];if(k){K[k]=1;e.preventDefault();if(k=='wl'&&!e.repeat)WL^=1}if(e.key=='r'||e.key=='R'){if(mode=='ride')start()}if(e.key=='Escape'||e.key=='m')toggle()});
 addEventListener('keyup',e=>{const k=km[e.key.length>1?e.key:e.key.toLowerCase()];if(k)K[k]=0});
 document.querySelectorAll('#tc button').forEach(b=>{const k=b.dataset.k;let t=0;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture&&b.setPointerCapture(e.pointerId);K[k]=1;t=performance.now();b.classList.add('act')};
-const up=()=>{if(!K[k])return;K[k]=0;if(k=='wh'&&performance.now()-t<250)WL^=1;b.classList.toggle('act',k=='wh'&&!!WL)};['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,up))});
+const up=()=>{if(!K[k])return;K[k]=0;b.classList.remove('act')};['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,up))});
 ['contextmenu','selectstart','gesturestart','dblclick'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));document.addEventListener('touchmove',e=>{if(!e.target.closest('#ui'))e.preventDefault()},{passive:false});
 cv.addEventListener('pointerdown',()=>{if(mode=='ride'&&crashed&&limp.t>.8)start()});
 function start(){reset();mode='ride';$('ui').style.display='none';$('gb').style.display='block'}
@@ -215,4 +231,6 @@ ch('Headwear','hat',['None','Cap','Beanie','Balaclava','Helmet','Full face']);ch
 rider();
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$('tg').hidden=b.dataset.t!='g';$('tr').hidden=b.dataset.t!='r'})}
 build();reset();requestAnimationFrame(loop);
+(function(){const I=$('intro'),a=I.querySelector('.z'),b=I.querySelector('.l'),g=I.querySelector('.bg');let done=0;const end=()=>{if(done)return;done=1;I.classList.add('out');setTimeout(()=>I.remove(),900)};
+setTimeout(()=>a.classList.add('on'),300);setTimeout(()=>{b.classList.add('on');g.classList.add('on')},3400);setTimeout(end,7200);I.onpointerdown=end;addEventListener('keydown',end,{once:true})})();
 </script></body></html>
